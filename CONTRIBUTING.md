@@ -22,6 +22,13 @@ with the dependency declarations in `pyproject.toml` when updating packages, and
 run `python -m pip check` after installation. Dependabot groups related Python
 updates so the declarations and installed versions can be reviewed together.
 
+The icon and QR images are committed. Only maintainers regenerating them
+with `scripts/generate_icons.py` or `scripts/generate_support_qr.py` need
+Pillow (both scripts) and qrcode (QR only). Use a separate, disposable
+Python 3.13 environment for artwork, not the player build environment.
+Use trusted inputs and check for a patched Pillow release before regenerating
+assets ([CVE-2026-137940](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9)).
+
 Before opening a pull request:
 
 ```powershell
