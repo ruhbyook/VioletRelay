@@ -22,6 +22,8 @@ $PyInstallerArguments = @(
     "--clean",
     "--windowed",
     "--onedir",
+    "--exclude-module", "PIL",
+    "--exclude-module", "qrcode",
     "--distpath", $DistRoot,
     "--name", "VioletRelay",
     "--icon", "assets\violetrelay.ico",

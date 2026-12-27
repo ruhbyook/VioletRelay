@@ -45,11 +45,9 @@ Source = "https://github.com/ruhbyook/VioletRelay"
 [project.optional-dependencies]
 dev = [
   "coverage[toml]>=7.8",
-  "Pillow>=13,<14",
   "pyinstaller>=6.14",
   "pytest>=8.4",
   "pytest-qt>=4.4",
-  "qrcode>=8.2,<9",
 ]
 
 [project.scripts]

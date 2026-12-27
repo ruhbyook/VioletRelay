@@ -1,6 +1,7 @@
 from pathlib import Path
 
-from PIL import Image
+from PySide6.QtCore import QSize
+from PySide6.QtGui import QImageReader
 
 from violetrelay.support import (
     BITCOIN_ADDRESS,
@@ -27,7 +28,8 @@ def test_support_qr_assets_are_committed_square_images():
     for name in ("support-bitcoin.png", "support-ethereum.png"):
         path = ASSETS / name
         assert path.is_file()
-        with Image.open(path) as image:
-            assert image.format == "PNG"
-            assert image.size == (512, 512)
-            assert image.mode == "RGB"
+        reader = QImageReader(str(path))
+        assert bytes(reader.format()) == b"png"
+        image = reader.read()
+        assert image.size() == QSize(512, 512)
+        assert not image.hasAlphaChannel()

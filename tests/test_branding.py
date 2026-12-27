@@ -1,7 +1,8 @@
 import tomllib
 from pathlib import Path
 
-from PIL import Image
+from PySide6.QtCore import QSize
+from PySide6.QtGui import QImageReader
 
 from violetrelay import __version__
 
@@ -102,31 +103,26 @@ def test_icon_buttons_use_normalized_vector_geometry():
     assert "Segoe Fluent Icons" not in qml
 
 
-def test_violetrelay_icon_assets_are_valid_and_multiresolution():
-    with Image.open(
-        ROOT / "assets" / "branding" / "violetrelay-icon-master.png"
-    ) as master:
-        assert master.mode == "RGBA"
-        assert master.size == (1024, 1024)
-    with Image.open(
-        ROOT / "assets" / "branding" / "violetrelay-logo.png"
-    ) as github:
-        assert github.mode == "RGBA"
-        assert github.size == (512, 512)
-    with Image.open(
-        ROOT / "assets" / "branding" / "violetrelay-social-preview.png"
-    ) as social:
-        assert social.mode == "RGB"
-        assert social.size == (1280, 640)
-    with Image.open(
-        ROOT
-        / "src"
-        / "violetrelay"
-        / "qml"
-        / "assets"
-        / "violetrelay-icon.png"
-    ) as qml:
-        assert qml.size == (512, 512)
-    with Image.open(ROOT / "assets" / "violetrelay.ico") as windows:
-        assert windows.format == "ICO"
-        assert (256, 256) in windows.info["sizes"]
+def test_violetrelay_icon_assets_are_valid_and_multiresolution(qapp):
+    branding = ROOT / "assets" / "branding"
+    qml = ROOT / "src" / "violetrelay" / "qml" / "assets"
+    for path, size, alpha in (
+        (branding / "violetrelay-icon-master.png", QSize(1024, 1024), True),
+        (branding / "violetrelay-logo.png", QSize(512, 512), True),
+        (branding / "violetrelay-social-preview.png", QSize(1280, 640), False),
+        (qml / "violetrelay-icon.png", QSize(512, 512), True),
+    ):
+        reader = QImageReader(str(path))
+        assert bytes(reader.format()) == b"png", path
+        image = reader.read()
+        assert image.size() == size, path
+        assert image.hasAlphaChannel() == alpha, path
+
+    windows = QImageReader(str(ROOT / "assets" / "violetrelay.ico"))
+    assert bytes(windows.format()) == b"ico"
+    sizes = set()
+    for index in range(windows.imageCount()):
+        assert windows.jumpToImage(index)
+        sizes.add(windows.read().size())
+    assert QSize(256, 256) in sizes
+    assert QSize(16, 16) in sizes
