@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.3 - 2026-12-27
+
+- Updated Qt to 6.12.1 and refreshed Python dependencies.
+- Removed Pillow and qrcode from the build environment and portable player.
+  Qt now validates the prebuilt artwork in tests.
+
 ## 0.7.2 - 2026-10-25
 
 - Updated the pinned network, certificate, media-tag, image, and build packages
