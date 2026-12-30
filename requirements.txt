@@ -13,7 +13,7 @@ cffi==2.1.1
 chacha20poly1305-reuseable==0.13.2
 charset-normalizer==3.5.3
 colorama==0.4.6
-coverage==7.18.0
+coverage==7.18.1
 cryptography==51.0.1
 editables==0.6
 frozenlist==1.8.0
@@ -34,7 +34,7 @@ pyatv==0.18.0
 pycparser==3.12
 pydantic==2.14.4
 pydantic_core==2.50.5
-Pygments==2.21.0
+Pygments==2.21.1
 pyinstaller==6.22.3
 pyinstaller-hooks-contrib==2026.11
 PySide6==6.12.1
